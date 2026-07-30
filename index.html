@@ -4,12 +4,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Bushra Shaikh — Full-Stack Developer</title>
+    <title>Bushra Shaikh — Full-Stack Developer | React, Node.js & Flutter</title>
+
+    <!-- SEO -->
+    <meta name="description"
+        content="Bushra Shaikh is a Computer Science student and full-stack developer building web apps with React, Node.js, and Flask, plus cross-platform mobile apps with Flutter. Explore projects, skills, and get in touch.">
+    <meta name="keywords"
+        content="Bushra Shaikh, full-stack developer, React developer, Flutter developer, Node.js, Flask, MERN stack, Pakistan developer, web developer portfolio">
+    <meta name="author" content="Bushra Shaikh">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://bushra.dev/">
+
+    <!-- Open Graph / Facebook, LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Bushra Shaikh — Full-Stack Developer">
+    <meta property="og:description"
+        content="Computer Science student and full-stack developer building web apps with React & Node.js, and mobile apps with Flutter.">
+    <meta property="og:url" content="https://bushra.dev/">
+    <meta property="og:site_name" content="Bushra Shaikh Portfolio">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Bushra Shaikh — Full-Stack Developer">
+    <meta name="twitter:description"
+        content="Computer Science student and full-stack developer building web apps with React & Node.js, and mobile apps with Flutter.">
+
+    <meta name="theme-color" content="#120b1a">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
         href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Structured data for search engines -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Bushra Shaikh",
+      "jobTitle": "Full-Stack Developer",
+      "url": "https://bushra.dev/",
+      "sameAs": [
+        "https://github.com/bushra-shaikh8",
+        "http://www.linkedin.com/in/bushra-shaikh-web",
+        "https://www.instagram.com/bushrashaikh.dev/"
+      ],
+      "knowsAbout": ["React", "Node.js", "Express.js", "Python", "Flask", "Flutter", "Dart", "MongoDB", "Firebase"],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Begum Nusrat Bhutto Women University, Sukkur"
+      }
+    }
+    </script>
+
     <style>
         :root {
             --ink: #120b1a;
@@ -20,7 +68,7 @@
             --line-bright: rgba(66, 165, 245, 0.5);
             --text: #eef1fb;
             --text-dim: #94a0c4;
-            --text-faint: #525c7d;
+            --text-faint: #707caa;
             --copper: #42a5f5;
             --copper-soft: rgba(66, 165, 245, 0.14);
             --teal: #22d3ee;
@@ -373,7 +421,7 @@
             border: 1px solid var(--line);
             border-radius: 10px;
             cursor: pointer;
-            padding: 10px;
+            padding: 12px;
         }
 
         .hamburger span {
@@ -471,7 +519,7 @@
 
         /* ===== SECTION SCAFFOLD ===== */
         section {
-            padding: 120px 6% 90px;
+            padding: clamp(70px, 11vw, 120px) clamp(20px, 6%, 90px) clamp(50px, 7vw, 90px);
             max-width: 1280px;
             margin: 0 auto;
         }
@@ -501,9 +549,9 @@
         }
 
         .sec-title {
-            font-size: 2.3rem;
+            font-size: clamp(1.6rem, 5vw, 2.3rem);
             font-weight: 600;
-            margin-bottom: 2.6rem;
+            margin-bottom: clamp(1.6rem, 5vw, 2.6rem);
             color: #fff;
         }
 
@@ -518,13 +566,13 @@
             min-height: 100vh;
             display: flex;
             align-items: center;
-            padding: 140px 6% 70px;
+            padding: clamp(100px, 16vw, 140px) clamp(20px, 6%, 90px) clamp(50px, 8vw, 70px);
         }
 
         .home-grid {
             display: grid;
             grid-template-columns: 1.02fr .98fr;
-            gap: 3.5rem;
+            gap: clamp(2.2rem, 5vw, 3.5rem);
             align-items: center;
             width: 100%;
         }
@@ -602,7 +650,7 @@
             }
         }
 
-        .hero p.desc {
+        .desc {
             color: var(--text-dim);
             max-width: 520px;
             margin-bottom: 2rem;
@@ -1758,19 +1806,63 @@
             .home {
                 padding-top: 110px;
             }
+
+            /* on stacked layout, hero visual comes second and doesn't need
+               full viewport height driving the section */
+            .home {
+                min-height: auto;
+            }
+
+            .hero-visual-wrap {
+                margin-top: .5rem;
+            }
+        }
+
+        /* ---- Tablet: tighten gaps/paddings before the mobile rules kick in ---- */
+        @media (max-width:820px) {
+            .home-grid {
+                gap: 2.4rem;
+            }
+
+            .about-grid {
+                gap: 2rem;
+            }
+
+            .contact-grid {
+                gap: 2rem;
+            }
+
+            .timeline::before {
+                left: 15px;
+            }
+
+            .tl-item {
+                padding-left: 48px;
+            }
+
+            .tl-dot {
+                left: 4px;
+                width: 20px;
+                height: 20px;
+            }
         }
 
         @media (max-width:640px) {
-            section {
-                padding: 90px 6% 60px;
-            }
-
-            .sec-title {
-                font-size: 1.7rem;
-            }
-
             .about-stats {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: repeat(3, 1fr);
+                gap: .6rem;
+            }
+
+            .stat-box {
+                padding: .9rem .5rem;
+            }
+
+            .stat-box .num {
+                font-size: 1.35rem;
+            }
+
+            .stat-box .lbl {
+                font-size: .62rem;
             }
 
             .hero-ctas {
@@ -1780,6 +1872,66 @@
             .btn-primary,
             .btn-ghost {
                 justify-content: center;
+            }
+
+            .hero-social {
+                justify-content: center;
+            }
+
+            .form-body {
+                padding: 1.4rem 1.3rem 1.7rem;
+            }
+
+            .dispatch-head {
+                padding: 1rem 1.3rem;
+            }
+
+            .id-card-head,
+            .info-list {
+                padding-left: 1.2rem;
+                padding-right: 1.2rem;
+            }
+
+            /* iOS Safari zooms the page if an input's font-size is under 16px */
+            .field input,
+            .field textarea {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width:380px) {
+            .about-stats {
+                gap: .45rem;
+            }
+
+            .stat-box {
+                padding: .7rem .35rem;
+                border-radius: 12px;
+            }
+
+            .stat-box .num {
+                font-size: 1.15rem;
+            }
+
+            .stat-box .lbl {
+                font-size: .56rem;
+                letter-spacing: 0;
+            }
+
+            .brand-mark {
+                width: 30px;
+                height: 30px;
+                font-size: .74rem;
+            }
+
+            .nav-inner {
+                height: 52px;
+                padding-left: 14px;
+            }
+
+            .file-tag {
+                font-size: .66rem;
+                padding: 6px 11px 6px 10px;
             }
         }
     </style>
@@ -2002,7 +2154,8 @@
                     </div>
                     <div class="tag-row">
                         <span>Node.js</span><span>Express.js</span><span>Python</span><span>Flask</span><span>REST
-                            APIs</span></div>
+                            APIs</span>
+                    </div>
                 </div>
                 <div class="skill-file" style="--dotcolor:var(--sky)">
                     <div class="skill-file-head"><i class="fa-solid fa-database"></i>
@@ -2130,7 +2283,8 @@
                         <p>Trained in building complete full-stack applications end to end.</p>
                         <div class="tl-focus">
                             <span>React</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>REST
-                                APIs</span></div>
+                                APIs</span>
+                        </div>
                     </div>
                 </div>
                 <div class="tl-item done">
@@ -2142,7 +2296,8 @@
                         <p>Focused on building and shipping cross-platform mobile apps.</p>
                         <div class="tl-focus">
                             <span>Flutter</span><span>Dart</span><span>Firebase</span><span>Provider</span><span>API
-                                integration</span></div>
+                                integration</span>
+                        </div>
                     </div>
                 </div>
                 <div class="tl-item">
@@ -2280,12 +2435,12 @@
 
     <div class="statusbar">
         <div class="sb-right" style="margin-left:auto;">
-            <a href="https://github.com/bushra-shaikh8" target="_blank" rel="noopener"><i
+            <a href="https://github.com/bushra-shaikh8" target="_blank" rel="noopener" aria-label="GitHub"><i
                     class="fa-brands fa-github"></i></a>
-            <a href="http://www.linkedin.com/in/bushra-shaikh-web" target="_blank" rel="noopener"><i
-                    class="fa-brands fa-linkedin"></i></a>
-            <a href="https://www.instagram.com/bushrashaikh.dev/" target="_blank" rel="noopener"><i
-                    class="fa-brands fa-instagram"></i></a>
+            <a href="http://www.linkedin.com/in/bushra-shaikh-web" target="_blank" rel="noopener"
+                aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://www.instagram.com/bushrashaikh.dev/" target="_blank" rel="noopener"
+                aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
             <span>© 2026 Bushra Shaikh</span>
         </div>
     </div>
@@ -2307,7 +2462,7 @@
         });
 
         // ---------- Hero role typewriter ----------
-        const roles = ["Full-Stack Developer", "React & Node.js", "Python & Flask", "Flutter Developer"];
+        const roles = ["Full-Stack Developer", "React & Node.js", "Python", "Flutter Developer"];
         const roleEl = document.getElementById('typedRole');
         let rIdx = 0, cIdx = 0, deleting = false;
         function typeRole() {
@@ -2420,4 +2575,4 @@
     </script>
 </body>
 
-</html>9
+</html>
